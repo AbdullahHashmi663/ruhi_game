@@ -20,7 +20,7 @@ services:
       # Free TURN relay (Metered Open Relay, 20 GB/month). Copy username/credential from
       # dashboard.metered.ca → TURN Server → Add Credential. Leave blank to run STUN-only.
       - key: TURN_URLS
-        value: turn:standard.relay.metered.ca:80,turn:standard.relay.metered.ca:80?transport=tcp,turn:standard.relay.metered.ca:443,turns:standard.relay.metered.ca:443?transport=tcp
+        value: turn:global.relay.metered.ca:80,turn:global.relay.metered.ca:80?transport=tcp,turn:global.relay.metered.ca:443,turns:global.relay.metered.ca:443?transport=tcp
       - key: TURN_USERNAME
         sync: false
       - key: TURN_CREDENTIAL
