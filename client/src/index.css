@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --theme-canvas: #131624;
+  --theme-surface: #1C2035;
+  --theme-elevated: #252A44;
+  --theme-ink: #F5F3EE;
+  --theme-mist: #9CA3BF;
+  --theme-accent: #F25F70;
+  --theme-secondary: #F5B749;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-elevated: var(--theme-elevated);
+  --color-ink: var(--theme-ink);
+  --color-mist: var(--theme-mist);
+  --color-rose: var(--theme-accent);
+  --color-amber: var(--theme-secondary);
+  --color-mint: #4FD1A5;
+}
+
+/* Map the app's base hex utility tokens to dynamic theme CSS variables */
+.bg-\[\#131624\] { background-color: var(--theme-canvas) !important; }
+.bg-\[\#131624\]\/90 { background-color: color-mix(in srgb, var(--theme-canvas) 90%, transparent) !important; }
+.bg-\[\#1C2035\] { background-color: var(--theme-surface) !important; }
+.bg-\[\#1C2035\]\/95 { background-color: color-mix(in srgb, var(--theme-surface) 95%, transparent) !important; }
+.bg-\[\#252A44\] { background-color: var(--theme-elevated) !important; }
+.bg-\[\#F25F70\] { background-color: var(--theme-accent) !important; }
+.text-\[\#F5F3EE\] { color: var(--theme-ink) !important; }
+.text-\[\#9CA3BF\] { color: var(--theme-mist) !important; }
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--theme-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.safe-pad {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 191, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 191, 0.45);
+}
+
+/* Accessibility: clear keyboard focus everywhere, and calm motion for people who ask for it. */
+:focus-visible {
+  outline: 2px solid #f5b749;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
