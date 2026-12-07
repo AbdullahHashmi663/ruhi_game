@@ -36,6 +36,8 @@ const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http
 
 const app = express();
 const server = http.createServer(app);
+// Behind a hosting proxy (e.g. Render) set TRUST_PROXY=1 so req.ip is the real client IP for rate limits.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
 app.use(
   helmet({
